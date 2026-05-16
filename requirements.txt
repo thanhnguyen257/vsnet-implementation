@@ -1,0 +1,5 @@
+monai
+einops
+nibabel
+tqdm
+matplotlib
