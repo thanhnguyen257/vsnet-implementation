@@ -1,7 +1,7 @@
-import numpy as np
 
 from __future__ import annotations
 
+import numpy as np
 import itertools
 from collections.abc import Sequence
 
@@ -1218,3 +1218,14 @@ class VSNet(nn.Module):
             # return x5
         else:
             return seg_v
+
+
+if __name__ == "__main__":
+    from torchinfo import summary
+
+    model = VSNet(img_size=96, in_channels=1, out_channels=3, training=False)
+
+    summary(
+        model,
+        input_size=(1, 1, 96, 96, 96)  # (batch, channel, D, H, W)
+    )
