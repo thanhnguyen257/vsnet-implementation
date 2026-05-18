@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 
 from tqdm import tqdm
 
-from skimage.morphology import skeletonize
+from skimage.morphology import skeletonize, dilation, erosion, ball
 from skimage.segmentation import find_boundaries
 
 
@@ -25,6 +25,18 @@ def create_edge(label):
     edge = find_boundaries(label > 0, mode="outer")
 
     return edge.astype(np.uint8)
+    # binary = label > 0
+
+    # dilated = dilation(binary, ball(1))
+    # eroded = erosion(binary, ball(1))
+
+    # c0 = find_boundaries(binary, mode='inner')
+    # cd = find_boundaries(dilated, mode='inner')
+    # ce = find_boundaries(eroded, mode='inner')
+
+    # edge = c0 | cd | ce
+
+    # return edge.astype(np.int64)
 
 
 def create_centerline(label):

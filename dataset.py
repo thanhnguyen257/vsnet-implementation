@@ -20,12 +20,6 @@ from monai.transforms import (
 
 __all__ = ["VSNetDataset"]
 
-
-SEED = 42
-
-torch.manual_seed(SEED)
-np.random.seed(SEED)
-
 class VSNetDataset(Dataset):
 
     def __init__(

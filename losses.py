@@ -4,9 +4,6 @@ import torch.nn.functional as F
 
 from monai.losses import DiceCELoss
 
-device_type = "cuda" if torch.cuda.is_available() else "cpu"
-device = torch.device(device_type)
-
 class VSNetLoss(nn.Module):
 
     def __init__(self):
@@ -24,7 +21,6 @@ class VSNetLoss(nn.Module):
 
         self.reg_loss = nn.MSELoss()
 
-    @torch.amp.autocast(enabled=True, device_type=device_type)
     def forward(
         self,
         seg_v,
@@ -70,6 +66,7 @@ class VSNetLoss(nn.Module):
         return total_loss
 
 if __name__ == "__main__":
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print(f"Using device: {device}")
 
